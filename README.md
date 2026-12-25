@@ -2,10 +2,15 @@
 
 后端工程师 / 全栈工程师 / Agent 开发工程师
 
-[查看 PDF](resume.pdf) · [下载 HTML](https://github.com/0xHigos/resume/raw/refs/heads/main/index.html)
+**[预览 PDF](resume.pdf)**　·　[下载 PDF](https://github.com/0xHigos/resume/raw/refs/heads/main/resume.pdf)　·　[下载 HTML](https://github.com/0xHigos/resume/raw/refs/heads/main/index.html)
 
-项目经历涵盖异构算力管理、企业知识库、AgentBox 智能体工作台、模型服务与任务编排。
+GitHub 预览不支持 PDF 内的链接。可直接访问下方官网，或下载 PDF 后打开。
 
-### 产品官网
+## 项目与产品官网
 
-[Sophon Base](https://www.transwarp.cn/subproduct/sophon-base) · [星典 Knowledge Lodge](https://www.transwarp.cn/subproduct/knowlodge-lodge) · [AgentBox](https://www.transwarp.cn/subproduct/agentbox) · [Sophon MLOps](https://www.transwarp.cn/subproduct/sophon-mlops) · [Sophon LLMOps](https://www.transwarp.cn/subproduct/sophon-llmops)
+| 项目 | 产品官网 |
+| --- | --- |
+| 智能体工作台 | [AgentBox](https://www.transwarp.cn/subproduct/agentbox) |
+| 企业知识库 | [Knowledge Lodge](https://www.transwarp.cn/subproduct/knowlodge-lodge) |
+| 模型训练、评测与部署 | [Sophon MLOps](https://www.transwarp.cn/subproduct/sophon-mlops) · [Sophon LLMOps](https://www.transwarp.cn/subproduct/sophon-llmops) |
+| 异构算力管理 | [Sophon Base](https://www.transwarp.cn/subproduct/sophon-base) |
