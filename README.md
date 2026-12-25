@@ -1,7 +1,11 @@
-# 徐杰 · Go 后端工程师
+# 个人简历
 
-6 年后端开发经验，关注智能体与大模型平台。主要工作涵盖工具接入、工作流编排、模型服务、调用链追踪和异构算力管理。
+后端工程师 / 全栈工程师 / Agent 开发工程师
 
-[查看单页 PDF](Xu-Jie-Go-Agent.pdf) · [下载独立 HTML](https://github.com/0xHigos/resume/raw/refs/heads/main/index.html)
+[查看 PDF](resume.pdf) · [下载 HTML](https://github.com/0xHigos/resume/raw/refs/heads/main/index.html)
 
-HTML 可离线打开。将两个文件放在同一目录，网页上的下载按钮会打开对应的 PDF。
+项目经历涵盖异构算力管理、企业知识库、AgentBox 智能体工作台、模型服务与任务编排。
+
+### 产品官网
+
+[Sophon Base](https://www.transwarp.cn/subproduct/sophon-base) · [星典 Knowledge Lodge](https://www.transwarp.cn/subproduct/knowlodge-lodge) · [AgentBox](https://www.transwarp.cn/subproduct/agentbox) · [Sophon MLOps](https://www.transwarp.cn/subproduct/sophon-mlops) · [Sophon LLMOps](https://www.transwarp.cn/subproduct/sophon-llmops)
