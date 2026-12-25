@@ -10,7 +10,7 @@ GitHub 预览不支持 PDF 内的链接。可直接访问下方官网，或下�
 
 | 项目 | 产品官网 |
 | --- | --- |
+| 模型服务、训练评测与部署 | [Sophon MLOps](https://www.transwarp.cn/subproduct/sophon-mlops) · [Sophon LLMOps](https://www.transwarp.cn/subproduct/sophon-llmops) |
+| 异构算力管理 | [Sophon Base](https://www.transwarp.cn/subproduct/sophon-base) |
 | 智能体工作台 | [AgentBox](https://www.transwarp.cn/subproduct/agentbox) |
 | 企业知识库 | [Knowledge Lodge](https://www.transwarp.cn/subproduct/knowlodge-lodge) |
-| 模型训练、评测与部署 | [Sophon MLOps](https://www.transwarp.cn/subproduct/sophon-mlops) · [Sophon LLMOps](https://www.transwarp.cn/subproduct/sophon-llmops) |
-| 异构算力管理 | [Sophon Base](https://www.transwarp.cn/subproduct/sophon-base) |

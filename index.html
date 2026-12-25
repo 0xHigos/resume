@@ -103,6 +103,23 @@
       <div class="row"><h3>星环科技　平台后端工程师</h3><span class="date">2022.03 — 至今</span></div>
       <p class="company">参与 Sophon LLMOps 2.x / 3.x 建设，支撑企业团队从模型训练、评测、部署到智能体开发与运营。</p>
       <section class="project">
+        <div class="topic"><h4>模型服务、训练评测与部署</h4><span class="tech">Serving · Pipeline · Kubernetes</span><div class="links"><a href="https://www.transwarp.cn/subproduct/sophon-mlops" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-mlops" aria-label="Sophon MLOps 产品官网">Sophon MLOps<span aria-hidden="true"> ↗</span></a> <a href="https://www.transwarp.cn/subproduct/sophon-llmops" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-llmops" aria-label="Sophon LLMOps 产品官网">Sophon LLMOps<span aria-hidden="true"> ↗</span></a></div></div>
+        <p class="summary">Serving 将选定版本部署为推理实例，通过服务端点分配流量。平台用 Arena 提交 DeepSpeed 训练任务，支持全量微调和 LoRA 微调。训练产物可注册为模型版本，供 Pipeline 编排评测。</p>
+        <ul>
+          <li><b>服务部署</b>　实现模型服务滚动更新与指定节点部署，将调度要求转换为节点亲和性和 GPU 标签约束。拆分部署策略与流量控制的更新逻辑，单独调整限流参数无需重启实例。</li>
+          <li><b>任务编排</b>　开发 Pipeline 代码实例节点，将开发环境的 Pod 模板、启动命令和参数转换为 Argo 工作流，复用 Kubeflow 制品凭据，减少实验代码转为批量任务时的环境差异。</li>
+          <li><b>推理监控</b>　参与 ClickHouse 集群建表、日志迁移与批量写入。修正流式推理首段计时，为请求量、首段延迟和 Token 消耗增加模型维度，支持排查同一服务下不同模型的性能差异。</li>
+        </ul>
+      </section>
+      <section class="project">
+        <div class="topic"><h4>异构算力管理</h4><span class="tech">Krux · HAMi · Prometheus</span><div class="links"><a href="https://www.transwarp.cn/subproduct/sophon-base" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-base" aria-label="Sophon Base 产品官网">Sophon Base<span aria-hidden="true"> ↗</span></a></div></div>
+        <p class="summary">为训练和推理提供底层算力调度，支持 GPU 共享、MLU 整卡独占及多租户资源监控。</p>
+        <ul>
+          <li><b>调度与计量</b>　适配 Krux 寒武纪 MLU 独占调度，校验整卡请求与单卡剩余核心数。统一工作流与推理实例的 HAMi 统计，按物理卡去重、按容器累加显存，解决共享卡重复计数。</li>
+          <li><b>看板性能</b>　负责多租户算力看板前后端，将实例与服务的逐条关联查询改为分批查询，按权限隔离缓存，用 singleflight 合并并发请求。以 1,000 个不同的实例 UUID 为例，HTTP 请求由 <strong>1,000 次降至 6 次</strong>。</li>
+        </ul>
+      </section>
+      <section class="project">
         <div class="topic"><h4>智能体工作台</h4><span class="tech">Go · Python · MCP · SSE</span><div class="links"><a href="https://www.transwarp.cn/subproduct/agentbox" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/agentbox" aria-label="AgentBox 产品官网">AgentBox<span aria-hidden="true"> ↗</span></a></div></div>
         <p class="summary">会话服务统一接入 Web、IM 和定时任务，编排模型与工具调用，支持多轮交互、任务委派和断线重连。</p>
         <ul>
@@ -116,23 +133,6 @@
         <ul>
           <li><b>入库可靠性</b>　负责文档入队、解析、切片与索引的全程追踪。先启动异步续租再写日志，降低日志阻塞导致任务重复执行的风险。远端索引写入超时时，区分结果未知与明确失败。</li>
           <li><b>问答追踪</b>　按工具调用 ID 配对并行检索请求与结果，识别跨库检索中的部分失败，避免将模型返回误判为整轮问答成功。通过 ClickHouse 统计命中文档，支持回查召回来源。</li>
-        </ul>
-      </section>
-      <section class="project">
-        <div class="topic"><h4>模型训练、评测与部署</h4><span class="tech">Pipeline · Serving · Kubernetes</span><div class="links"><a href="https://www.transwarp.cn/subproduct/sophon-mlops" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-mlops" aria-label="Sophon MLOps 产品官网">Sophon MLOps<span aria-hidden="true"> ↗</span></a> <a href="https://www.transwarp.cn/subproduct/sophon-llmops" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-llmops" aria-label="Sophon LLMOps 产品官网">Sophon LLMOps<span aria-hidden="true"> ↗</span></a></div></div>
-        <p class="summary">平台用 Arena 提交 DeepSpeed 训练任务，支持全量微调和 LoRA 微调。训练产物可注册为模型版本，供 Pipeline 编排评测。Serving 将选定版本部署为推理实例，通过服务端点分配流量。</p>
-        <ul>
-          <li><b>任务编排</b>　开发 Pipeline 代码实例节点，将开发环境的 Pod 模板、启动命令和参数转换为 Argo 工作流，复用 Kubeflow 制品凭据，减少实验代码转为批量任务时的环境差异。</li>
-          <li><b>服务部署</b>　实现模型服务滚动更新与指定节点部署，将调度要求转换为节点亲和性和 GPU 标签约束。拆分部署策略与流量控制的更新逻辑，单独调整限流参数无需重启实例。</li>
-          <li><b>推理监控</b>　参与 ClickHouse 集群建表、日志迁移与批量写入。修正流式推理首段计时，为请求量、首段延迟和 Token 消耗增加模型维度，支持排查同一服务下不同模型的性能差异。</li>
-        </ul>
-      </section>
-      <section class="project">
-        <div class="topic"><h4>异构算力管理</h4><span class="tech">Krux · HAMi · Prometheus</span><div class="links"><a href="https://www.transwarp.cn/subproduct/sophon-base" target="_blank" rel="noopener noreferrer" title="https://www.transwarp.cn/subproduct/sophon-base" aria-label="Sophon Base 产品官网">Sophon Base<span aria-hidden="true"> ↗</span></a></div></div>
-        <p class="summary">为训练和推理提供底层算力调度，支持 GPU 共享、MLU 整卡独占及多租户资源监控。</p>
-        <ul>
-          <li><b>调度与计量</b>　适配 Krux 寒武纪 MLU 独占调度，校验整卡请求与单卡剩余核心数。统一工作流与推理实例的 HAMi 统计，按物理卡去重、按容器累加显存，解决共享卡重复计数。</li>
-          <li><b>看板性能</b>　负责多租户算力看板前后端，将实例与服务的逐条关联查询改为分批查询，按权限隔离缓存，用 singleflight 合并并发请求。以 1,000 个不同的实例 UUID 为例，HTTP 请求由 <strong>1,000 次降至 6 次</strong>。</li>
         </ul>
       </section>
     </section>
