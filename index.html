@@ -75,7 +75,7 @@
       li { margin: 5px 0 }
     }
     @media print {
-      body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      body { background: white; line-height: 1.47; print-color-adjust: exact; -webkit-print-color-adjust: exact }
       main { box-shadow: none }
       nav { display: none }
     }
@@ -107,6 +107,7 @@
         <p class="summary">Serving 将选定版本部署为推理实例，通过服务端点分配流量。平台用 Arena 提交 DeepSpeed 训练任务，支持全量微调和 LoRA 微调。训练产物可注册为模型版本，供 Pipeline 编排评测。</p>
         <ul>
           <li><b>服务部署</b>　实现模型服务滚动更新与指定节点部署，将调度要求转换为节点亲和性和 GPU 标签约束。拆分部署策略与流量控制的更新逻辑，单独调整限流参数无需重启实例。</li>
+          <li><b>推理网关</b>　基于 Istio Ingress Gateway 和 VirtualService 实现模型灰度分流。开发 WasmPlugin，动态同步各服务端点的备用模型列表，按响应状态码触发故障切换。</li>
           <li><b>任务编排</b>　开发 Pipeline 代码实例节点，将开发环境的 Pod 模板、启动命令和参数转换为 Argo 工作流，复用 Kubeflow 制品凭据，减少实验代码转为批量任务时的环境差异。</li>
           <li><b>推理监控</b>　参与 ClickHouse 集群建表、日志迁移与批量写入。修正流式推理首段计时，为请求量、首段延迟和 Token 消耗增加模型维度，支持排查同一服务下不同模型的性能差异。</li>
         </ul>
